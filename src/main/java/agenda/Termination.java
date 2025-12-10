@@ -6,16 +6,18 @@ import java.time.temporal.Temporal;
 
 public class Termination {
 
+    private final LocalDate start;
+    private final ChronoUnit frequency;
+    private final LocalDate terminationDate;
+
     public LocalDate terminationDateInclusive() {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        return terminationDate;
     }
 
     public long numberOfOccurrences() {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        // Formule : (Différence entre fin et début) / fréquence + 1 (pour inclure le premier jour)
+        return frequency.between(start, terminationDate) + 1;
     }
-
 
     /**
      * Constructs a  termination at a given date
@@ -30,8 +32,9 @@ public class Termination {
      * @see ChronoUnit#between(Temporal, Temporal)
      */
     public Termination(LocalDate start, ChronoUnit frequency, LocalDate terminationInclusive) {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        this.start = start;
+        this.frequency = frequency;
+        this.terminationDate = terminationInclusive;
     }
 
     /**
@@ -46,8 +49,8 @@ public class Termination {
      * @param numberOfOccurrences the number of occurrences of this repetitive event
      */
     public Termination(LocalDate start, ChronoUnit frequency, long numberOfOccurrences) {
-        // TODO : implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        this.start = start;
+        this.frequency = frequency;
+        this.terminationDate = start.plus(numberOfOccurrences - 1, frequency);
     }
-
 }

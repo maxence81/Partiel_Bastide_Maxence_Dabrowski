@@ -1,2 +1,27 @@
-Ecrire ici votre réponse à la question UML.
+Comparaison des modèles UML
 
+Solution 1 :
+-------------------------------------------------------------------------
+Ce modèle utilise la composition : la classe Event délègue la gestion de la répétition à la classe Repetition.
+Avantages :
+- Richesse fonctionnelle : Gère finement les événements simples, répétitifs, les exceptions et les différentes règles de terminaison.
+- Précision et Flexibilité : Permet de définir des exceptions au jour près et de combiner des règles complexes.
+- Organisation : La logique de répétition est séparée de l'événement lui-même. Cela rend le code plus modulaire et plus facile à faire évoluer sans toucher à la classe Event principale.
+
+Inconvénients :
+- Complexité apparente : Le diagramme comporte plus de classes et de relations (associations), ce qui peut sembler lourd pour des besoins très basiques.
+- Coût d'entrée : Demande une instantiation un peu plus verbeuse (créer l'événement, puis définir la répétition, puis la terminaison).
+
+
+Solution 2 : 
+-------------------------------------------------------------------------
+Ce modèle utilise l'héritage : RepetitiveEvent et FixedTerminationEvent sont des sous-classes.
+
+Avantages :
+- Simplicité immédiate : Moins de classes et de relations, la hiérarchie est directe et facile à lire.
+- Code "léger" : Pour des cas simples (ex: juste un événement répétitif sans exception), l'implémentation semble être plus rapide.
+
+Inconvénients :
+- Manque de flexibilité : Impossible de transformer un événement simple en événement répétitif sans recréer l'objet.
+- Évolutivité limitée : Si on veut ajouter d'autres variantes (ex: événement avec alarme), on risque une explosion combinatoire des classes (héritage multiple impossible en Java).
+- Gestion des exceptions : Moins claire dans ce modèle, car tout est mélangé dans la hiérarchie.
